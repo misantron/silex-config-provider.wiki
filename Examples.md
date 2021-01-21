@@ -82,7 +82,7 @@ APP_DEBUG=false
 ```
 ```yaml
 # config/app.yml
-debug: '%env(string:APP_DEBUG)%'
+debug: '%env(bool:APP_DEBUG)%'
 ```
 ```php
 $app = new \Silex\Application(['debug' => true]);
