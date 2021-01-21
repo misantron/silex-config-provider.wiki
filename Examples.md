@@ -52,7 +52,7 @@ var_dump(
 
 ### Placeholders replacement
 
-Each string surrounded by `%` symbol will be re
+Each string surrounded by `%` symbol will be replaced by values from replacement dictionary.
 ```php
 // config/app.php
 return [
@@ -65,7 +65,7 @@ $app = new \Silex\Application();
 $app->register(new Misantron\Silex\Provider\ConfigServiceProvider(
     [__DIR__ . '/config/app.json'],
     [
-        'cert_root' => '/opt/cert',
+        'cert_root' => '/opt/cert', // value for replacement
     ]
 ));
 var_dump(
