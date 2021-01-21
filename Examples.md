@@ -76,6 +76,22 @@ var_dump(
 
 ### Environment variables
 
+```bash
+# .env
+APP_DEBUG=false
+```
+```yaml
+# config/app.yml
+debug: '%env(string:APP_DEBUG)%'
+```
+```php
+$app = new \Silex\Application(['debug' => true]);
+$app->register(new Misantron\Silex\Provider\ConfigServiceProvider(
+    [__DIR__ . '/config/app.yml']
+));
+var_dump($app['debug']); // false
+```
+
 ### Config key aliases
 
 ### Mixed config types
